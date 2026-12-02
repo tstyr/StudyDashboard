@@ -88,7 +88,7 @@ dotnet run --project StudyDashboard/StudyDashboard.csproj
 
 - **WPF** - UIフレームワーク
 - **NAudio** - オーディオ処理
-- **LibVLCSharp / VideoLAN.LibVLC.Windows** - メディア再生
+- **WPF MediaElement** - アプリ内のメディア再生
 - **System.Management** - システム情報取得
 
 ## 操作方法
