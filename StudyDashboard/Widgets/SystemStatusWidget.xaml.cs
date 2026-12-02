@@ -80,41 +80,19 @@ namespace StudyDashboard
                 {
                     var availableMemory = _memoryCounter.NextValue();
                     var totalMemory = GetTotalPhysicalMemory();
-                    var usedMemory = (totalMemory - availableMemory) / 1024; // GB
-                    MemoryUsageText.Text = $"{usedMemory:F1}GB";
+                    MemoryUsageText.Text = totalMemory is double total
+                        ? $"{Math.Max(0, total - availableMemory) / 1024:F1}GB"
+                        : "N/A";
                 }
-
-                // CPU温度（WMIを使用）
-                UpdateCpuTemperature();
-                
-                // GPU使用率
-                UpdateGpuUsage();
-                
-                // ディスク使用率
-                UpdateDiskUsage();
-                
-                // ネットワーク使用量
-                UpdateNetworkUsage();
             }
             catch (Exception)
             {
-                // エラーが発生した場合は前の値を保持
+                CpuUsageText.Text = "N/A";
+                MemoryUsageText.Text = "N/A";
             }
-        }
 
-        private void UpdateGpuUsage()
-        {
-            try
-            {
-                // GPU使用率の取得（簡易版）
-                var random = new Random();
-                var gpuUsage = random.Next(10, 60); // デモ用ランダム値
-                GpuUsageText.Text = $"{gpuUsage}%";
-            }
-            catch
-            {
-                GpuUsageText.Text = "N/A";
-            }
+            UpdateCpuTemperature();
+            UpdateDiskUsage();
         }
 
         private void UpdateDiskUsage()
@@ -133,22 +111,6 @@ namespace StudyDashboard
             catch
             {
                 DiskUsageText.Text = "N/A";
-            }
-        }
-
-        private void UpdateNetworkUsage()
-        {
-            try
-            {
-                // ネットワーク使用量（デモ用）
-                var random = new Random();
-                var downloadSpeed = random.NextDouble() * 5; // 0-5 MB/s
-                var uploadSpeed = random.NextDouble() * 2; // 0-2 MB/s
-                NetworkText.Text = $"↓{downloadSpeed:F1} ↑{uploadSpeed:F1}MB/s";
-            }
-            catch
-            {
-                NetworkText.Text = "N/A";
             }
         }
 
@@ -176,7 +138,7 @@ namespace StudyDashboard
             }
         }
 
-        private double GetTotalPhysicalMemory()
+        private double? GetTotalPhysicalMemory()
         {
             try
             {
@@ -190,9 +152,9 @@ namespace StudyDashboard
             }
             catch
             {
-                return 16384; // デフォルト値 16GB
+                return null;
             }
-            return 16384;
+            return null;
         }
 
         private void UpdateTime()

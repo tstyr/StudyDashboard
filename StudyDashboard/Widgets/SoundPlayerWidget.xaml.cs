@@ -70,14 +70,21 @@ namespace StudyDashboard
                 return;
             }
 
+            Uri? webUri = null;
+            if (Uri.TryCreate(url, UriKind.Absolute, out var parsed)
+                && (parsed.Scheme == Uri.UriSchemeHttps || parsed.Scheme == Uri.UriSchemeHttp))
+            {
+                webUri = parsed;
+            }
+
             // YouTube URLの場合は外部プレイヤーで開く
-            if (url.Contains("youtube.com") || url.Contains("youtu.be"))
+            if (webUri != null && (IsHost(webUri, "youtube.com") || IsHost(webUri, "youtu.be")))
             {
                 try
                 {
                     Process.Start(new ProcessStartInfo
                     {
-                        FileName = url,
+                        FileName = webUri.AbsoluteUri,
                         UseShellExecute = true
                     });
                     StatusText.Text = "Opening in browser...";
@@ -90,13 +97,13 @@ namespace StudyDashboard
             }
 
             // Spotify URLの場合
-            if (url.Contains("spotify.com"))
+            if (webUri != null && IsHost(webUri, "spotify.com"))
             {
                 try
                 {
                     Process.Start(new ProcessStartInfo
                     {
-                        FileName = url,
+                        FileName = webUri.AbsoluteUri,
                         UseShellExecute = true
                     });
                     StatusText.Text = "Opening in Spotify...";
@@ -119,6 +126,12 @@ namespace StudyDashboard
             {
                 StatusText.Text = $"Error: {ex.Message}";
             }
+        }
+
+        private static bool IsHost(Uri uri, string domain)
+        {
+            return uri.IdnHost.Equals(domain, StringComparison.OrdinalIgnoreCase)
+                || uri.IdnHost.EndsWith("." + domain, StringComparison.OrdinalIgnoreCase);
         }
 
         private void StopButton_Click(object sender, RoutedEventArgs e)

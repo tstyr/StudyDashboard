@@ -5,7 +5,7 @@ Windowsデスクトップアプリケーションです。
 
 最新版は [Releases](../../releases) からダウンロードできます。
 
-📦 **[StudyDashboard-v1.1.0-win-x64.zip](../../releases/latest/download/StudyDashboard-v1.1.0-win-x64.zip)** - Windows x64版
+各リリースの Assets から Windows x64 向けの配布ファイルを選んでください。
 
 ## 機能
 
@@ -41,7 +41,8 @@ Windowsデスクトップアプリケーションです。
 
 ### 💻 System Status (システムステータス)
 - CPU使用率とメモリ使用量
-- CPU温度監視
+- ACPI 温度センサー（Windows が提供する環境のみ）
+- 取得不可の項目は `N/A`。GPU使用率とネットワーク転送速度の実測は未対応。
 - 現在時刻表示
 - リアルタイム更新
 
@@ -61,25 +62,24 @@ Windowsデスクトップアプリケーションです。
 ## 必要な環境
 
 - Windows 10/11
-- .NET 8.0
-- Visual Studio 2022 (推奨)
+- ソースからビルドする場合は .NET 8 SDK 以降
 
 ## インストール・実行
 
 1. リポジトリをクローン
 ```bash
-git clone [repository-url]
+git clone https://github.com/tstyr/StudyDashboard.git
 cd StudyDashboard
 ```
 
 2. プロジェクトをビルド
 ```bash
-dotnet build
+dotnet build StudyDashboard.sln -c Release
 ```
 
 3. アプリケーションを実行
 ```bash
-dotnet run --project StudyDashboard
+dotnet run --project StudyDashboard/StudyDashboard.csproj
 ```
 
 または Visual Studio で `StudyDashboard.sln` を開いて実行
@@ -88,7 +88,7 @@ dotnet run --project StudyDashboard
 
 - **WPF** - UIフレームワーク
 - **NAudio** - オーディオ処理
-- **OxyPlot** - グラフ表示
+- **LibVLCSharp / VideoLAN.LibVLC.Windows** - メディア再生
 - **System.Management** - システム情報取得
 
 ## 操作方法
